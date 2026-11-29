@@ -31,6 +31,14 @@
     <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
     <script>
+        function isHttpUrl(value) {
+            try {
+                return ['http:', 'https:'].includes(new URL(value).protocol);
+            } catch {
+                return false;
+            }
+        }
+
         function getVideoAndSubtitleLinks(url) {
             const urlObj = new URL(url);
             const params = new URLSearchParams(urlObj.search);
@@ -57,6 +65,11 @@
         if (!videoUrl) {
             document.body.innerHTML = '<p style="color: white; font-size: 18px;">Error: No video URL provided.</p>';
             throw new Error("Video URL is required");
+        }
+
+        if (!isHttpUrl(videoUrl) || (subtitleUrl && !isHttpUrl(subtitleUrl))) {
+            document.body.innerHTML = '<p style="color: white; font-size: 18px;">Error: video and subtitle must be http(s) URLs.</p>';
+            throw new Error("Invalid URL protocol");
         }
 
         const player = videojs('video-player', {
