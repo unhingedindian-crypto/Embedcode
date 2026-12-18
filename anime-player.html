@@ -29,11 +29,21 @@
     const params = new URLSearchParams(window.location.search);
     const link = params.get("link");
 
-    if (link) {
+    function isHttpUrl(value) {
+      try {
+        return ["http:", "https:"].includes(new URL(value).protocol);
+      } catch {
+        return false;
+      }
+    }
+
+    if (!link) {
+      document.body.innerHTML = "<h2 style='text-align:center;margin-top:20px;'>No link provided in query.</h2>";
+    } else if (!isHttpUrl(decodeURIComponent(link))) {
+      document.body.innerHTML = "<h2 style='text-align:center;margin-top:20px;'>Invalid link: must be an http(s) URL.</h2>";
+    } else {
       const iframe = document.getElementById("media-frame");
       iframe.src = decodeURIComponent(link);
-    } else {
-      document.body.innerHTML = "<h2 style='text-align:center;margin-top:20px;'>No link provided in query.</h2>";
     }
   </script>
 </body>

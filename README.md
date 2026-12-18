@@ -16,7 +16,7 @@ Embed the player with a video and subtitles:
 
 ```html
 <iframe 
-  src="https://your-hosted-url/iframe-player.html?video=https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8&subtitle=https://example.com/subtitles.vtt" 
+  src="https://your-hosted-url/index.html?video=https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8&subtitle=https://example.com/subtitles.vtt" 
   width="800" 
   height="450" 
   style="border: none;" 
@@ -32,7 +32,7 @@ Embed the player with a video and subtitles:
    cd embeddable-hls-player
    ```
 
-2. Host the `iframe-player.html` file:
+2. Host the `index.html` file:
    - Use a static hosting service like [GitHub Pages](https://pages.github.com/), [Vercel](https://vercel.com/), or [Netlify](https://www.netlify.com/).
    - Alternatively, serve it locally with any web server (e.g., [http-server](https://www.npmjs.com/package/http-server)):
      ```bash
@@ -56,7 +56,7 @@ To embed the player in your project, use the following iframe code:
 
 ```html
 <iframe 
-  src="https://your-hosted-url/iframe-player.html?video=VIDEO_URL&subtitle=SUBTITLE_URL" 
+  src="https://your-hosted-url/index.html?video=VIDEO_URL&subtitle=SUBTITLE_URL" 
   width="800" 
   height="450" 
   style="border: none;" 
@@ -77,7 +77,7 @@ Replace:
 
 To modify or extend the player:
 
-1. Open `iframe-player.html` in a text editor.
+1. Open `index.html` in a text editor.
 2. Update the `script` section for additional features or customization.
 3. Test the player locally or deploy it to your hosting environment.
 
@@ -113,6 +113,6 @@ This project is licensed under the [MIT License](LICENSE).
 ```
 
 ### Instructions for Hosting
-- Replace `https://your-hosted-url/` with the actual URL where the `iframe-player.html` file is hosted.
+- Replace `https://your-hosted-url/` with the actual URL where the `index.html` file is hosted.
 - Use the player wherever required
 
